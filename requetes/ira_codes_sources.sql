@@ -5,9 +5,9 @@
 -- =>les codes de l'IRA => en CIM-9 ils commencent tous par 584 (584.5 à 584.9), en CIM-10 ils commencent tous par N17 (N17.0 à N17.9)
 -- =>défaut méthode => c'est nous qui devons lister tous les codes de l'IRA, dans la CIM-9 et dans la CIM-10
 -- =>si on en oublie un, on rate des patients sans le savoir =>c'est notre 1re façon de trouver l'IRA. On en a 3 au total
--- =>1 les codes CIM écrits à la main (ce fichier)
--- =>2 le concept standard 197320 « Acute kidney injury » (fichier ira_concept_standard.sql). ATHENA a déjà relié tous les codes IRA à ce concept on n'a plus besoin de les lister
--- =>3 la créatinine dans le sang 
+-- =>1/ les codes CIM écrits à la main (ce fichier)
+-- =>2/ le concept standard 197320 « Acute kidney injury » (fichier ira_concept_standard.sql). ATHENA a déjà relié tous les codes IRA à ce concept on n'a plus besoin de les lister
+-- =>3/ la créatinine dans le sang 
 -- =>à la fin on compare les 3 nombres
 -- =============================================================================
 
