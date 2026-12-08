@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# => données de patients et vocabulaires, jamais sur GitHub
+donnees/
+vocabulaires/
+
+# => la base duckdb, reconstruite par le script
+*.duckdb
+*.duckdb.wal
+
+# => fichiers cachés du mac
+.DS_Store
