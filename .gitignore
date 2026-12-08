@@ -232,3 +232,4 @@ vocabulaires/
 
 # => fichiers cachés du mac
 .DS_Store
+.vscode/
