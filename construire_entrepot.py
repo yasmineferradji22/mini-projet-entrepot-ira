@@ -78,6 +78,20 @@ for nom in ["concept", "concept_relationship", "concept_ancestor", "vocabulary",
         print(f"  {nom} absent, ignoré pour l'instant")  # =>on le signale sans bloquer le script
 
 # -----------------------------------------------------------------------------
+# 6 bis. On charge le fichier d'alignement de Sarah s'il n'est pas vide =>il remplit la table OMOP source_to_concept_map (code source vers concept standard)
+# -----------------------------------------------------------------------------
+print("Chargement de l'alignement")  # =>message
+FICHIER_ALIGNEMENT = "alignement/correspondances_codes.csv" # =>le fichier rempli par Sarah
+if os.path.exists(FICHIER_ALIGNEMENT) and os.path.getsize(FICHIER_ALIGNEMENT) > 0:  # =>seulement s'il existe et qu'il n'est pas vide
+    con.execute(f"""INSERT INTO omop.source_to_concept_map (source_code, source_concept_id, source_vocabulary_id, source_code_description, target_concept_id, target_vocabulary_id, valid_start_date, valid_end_date)
+                    SELECT source_code, 0, source_vocabulary_id, source_code_description, CAST(target_concept_id AS INTEGER), target_vocabulary_id, DATE '1970-01-01', DATE '2099-12-31'
+                    FROM read_csv('{FICHIER_ALIGNEMENT}', header=true, all_varchar=true)""")  # =>all_varchar garde les codes en texte (sinon 0389 deviendrait 389). Les dates sont obligatoires dans OMOP, on met des dates larges
+    n = con.execute("SELECT count(*) FROM omop.source_to_concept_map").fetchone()[0]  # =>compte les correspondances chargées
+    print(f"  {n} correspondances chargées")  # =>affiche le résultat
+else:  # =>si Sarah n'a pas encore rempli le fichier
+    print("  fichier vide, ignoré pour l'instant")  # =>on le signale sans bloquer le script
+
+# -----------------------------------------------------------------------------
 # 7. On lance nos fichiers d'ETL dans l'ordre (01, 02, 03...)
 # -----------------------------------------------------------------------------
 print("Lancement de l'ETL")                                          
