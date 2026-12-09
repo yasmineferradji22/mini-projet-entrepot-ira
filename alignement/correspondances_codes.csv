@@ -1,0 +1,9 @@
+source_code,source_vocabulary_id,source_code_description,target_concept_id,target_vocabulary_id,statut
+50912,MIMIC_LAB,Creatinine,3016723,LOINC,a_verifier
+50971,MIMIC_LAB,Potassium,3023103,LOINC,a_verifier
+51006,MIMIC_LAB,Urea Nitrogen,3013682,LOINC,a_verifier
+50822,MIMIC_LAB,"Potassium, Whole Blood",3005456,LOINC,valide
+51082,MIMIC_LAB,"Creatinine, Urine",3017250,LOINC,valide
+51097,MIMIC_LAB,"Potassium, Urine",3016038,LOINC,valide
+51104,MIMIC_LAB,"Urea Nitrogen, Urine",3011965,LOINC,valide
+52024,MIMIC_LAB,"Creatinine, Whole Blood",3051825,LOINC,valide

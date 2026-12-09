@@ -1,0 +1,10 @@
+source,source_code,libelle_source,difficulte,concept_automatique,concept_retenu,decision,justification
+MIMIC,51097,"Potassium, Urine",Grandeur et temporalite,40762089,3016038,Correction,"L'unite mEq/L indique une concentration et non une excretion sur une duree."
+MIMIC,51082,"Creatinine, Urine",Grandeur et temporalite,3014724,3017250,Correction,"L'unite mg/dL indique une concentration massique et non une excretion sur 24 heures."
+MIMIC,51006,Urea Nitrogen,Type de prelevement,645473,3013682,A verifier,"Le prelevement Blood et l'unite mg/dL orientent vers un dosage serique ou plasmatique."
+MIMIC,52024,"Creatinine, Whole Blood",Grandeur mesuree,46235076,3051825,Correction,"L'unite mg/dL indique une concentration massique sur sang total et non une concentration molaire."
+MIMIC,50912,Creatinine,Type de prelevement,,3016723,A verifier,"Le dictionnaire indique Blood sans preciser serum ou plasma."
+MIMIC,50971,Potassium,Type de prelevement,36660348,3023103,A verifier,"La proposition automatique concerne un autre prelevement. Le serum ou plasma reste une hypothese."
+MIMIC,51104,"Urea Nitrogen, Urine",Substance et grandeur,3002799,3011965,Correction,"Le libelle et l'unite mg/dL indiquent une concentration massique d'azote ureique."
+MIMIC,51081,"Creatinine, Serum",Incoherence du dictionnaire,,,Non aligne,"Le libelle indique Serum alors que le champ fluid indique Urine."
+MIMIC,51099,Protein/Creatinine Ratio,Unites heterogenes,,,A verifier,"Deux unites sont observees : mg/mg et Ratio. Leur equivalence doit etre verifiee."
