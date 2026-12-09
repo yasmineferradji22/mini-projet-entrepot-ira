@@ -13,7 +13,7 @@ SELECT row_number() OVER (),  --=>condition_occurrence_id => un numéro 1, 2,...
 diagnoses_icd.subject_id,  --=>person_id => le patient
 COALESCE(concept_relationship.concept_id_2, 0),  --=>(COALESCE)=> condition_concept_id => le concept standard SNOMED. COALESCE prend la première valeur qui n'est pas vide, donc 0 si pas trouvé
 visit_occurrence.visit_start_date,  --=>MIMIC ne donne pas la date du diagnostic on prend le jour d'entrée du séjour
-32817,  --=>condition_type_concept_id => d'où vient l'info. 32817 = DPI
+32821,  --=>condition_type_concept_id => d'où vient l'info. 32821 = DPI
 diagnoses_icd.hadm_id,  --=>le numéro du séjour (le même que dans 02_sejours.sql)
 diagnoses_icd.icd_code,  --=>condition_source_value => le code CIM écrit sans point par MIMIC (ex 5849), pour pouvoir toujours le retrouver
 COALESCE(concept.concept_id, 0)  --=>condition_source_concept_id => le numéro du code CIM d'origine dans ATHENA
@@ -52,7 +52,7 @@ SELECT 100000000 + row_number() OVER (),  --=>condition_occurrence_id => un num�
 correspondance_patients.person_id,  --=>person_id => le numéro du patient fabriqué dans 01_patients.sql
 COALESCE(concept_relationship.concept_id_2, 0),  --=>condition_concept_id => le concept standard SNOMED (0 si pas trouvé)
 MAKE_DATE(sejours_retenus.hospitaldischargeyear, 1, 1) + CAST(codes_diagnostics.diagnosisoffset / 1440 AS INTEGER),  --=>HORS COURS (MAKE_DATE, CAST)=> date_diagnostic => date fictive = 1er janvier de l'année de sortie + le nombre de jours (minutes divisées par 1440), comme dans 02_sejours.sql
-32817,  --=>condition_type_concept_id => d'où vient l'info. 32817 = DPI
+32821,  --=>condition_type_concept_id => d'où vient l'info. 32821 = DPI
 200000000 + codes_diagnostics.patientunitstayid,  --=>visit_occurrence_id => le numéro du séjour, même règle que dans 02_sejours.sql
 codes_diagnostics.code_cim,  --=>condition_source_value => le code CIM écrit avec point par eICU (ex 584.9), pour pouvoir toujours le retrouver
 COALESCE(concept.concept_id, 0)  --=>condition_source_concept_id => le numéro du code CIM d'origine dans ATHENA
