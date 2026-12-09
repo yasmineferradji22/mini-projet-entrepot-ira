@@ -20,4 +20,8 @@
 | 09/12 | Sarah | ChatGPT | Adapter le script de conversion des fichiers Usagi | Generation de usagi_vers_csv.py et ajout de controles de qualite | Execution du script et verification des 43 correspondances et de leurs statuts |
 | 09/12 | Sarah | ChatGPT | Identifier la cause de l'echec de la jointure avec ATHENA | Diagnostic du dictionnaire incomplet | Verification des 13 concepts cibles et execution reussie apres remplacement des fichiers ATHENA |
 | 09/12 | Yasmine | Claude | expliquer le message d'erreur sur ma requete   | qualite/comparaison_omop_officiel.sql | correction de ma requete il manquait 2 variables |
+| 09/12 | Sarah | ChatGPT | Generer un notebook de verification des diagnostics IRA | Exploration des codes CIM et controle des relations Maps to | Execution du Notebook et verification des concepts SNOMED et des correspondances multiples | 
+| 09/12 | Sarah | ChatGPT | Generer un notebook d'exploration de la dialyse | Exploration des actes MIMIC et eIUC et recherche des concepts standards | Execution du notebook et verification des frequences et des concepts ATHENA |
+| 09/12 | Sarah | ChatGPT | Corriger une erreur de compatibilite entre pandas et DuckDB | Conversion des types de colonnes | Execution reussie des sections 4 et 5 du notebook |
+| 09/12 | Sarah | ChatGPT | Adapter le script automatique aux actes de dialyse | Ajout des deux fichiers Usagi dans usagi_vers_csv.py | Execution reussie et verification des 51 correspondances dont 41 validees |
 
