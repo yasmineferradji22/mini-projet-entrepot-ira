@@ -1,12 +1,12 @@
 source_code,source_vocabulary_id,source_code_description,target_concept_id,target_vocabulary_id,statut
-51082,MIMIC_LAB,"Creatinine, Urine",3017250,LOINC,valide
-50912,MIMIC_LAB,Creatinine,3016723,LOINC,a_verifier
-50971,MIMIC_LAB,Potassium,3023103,LOINC,a_verifier
-51097,MIMIC_LAB,"Potassium, Urine",3016038,LOINC,valide
-51006,MIMIC_LAB,Urea Nitrogen,3013682,LOINC,a_verifier
 52024,MIMIC_LAB,"Creatinine, Whole Blood",3051825,LOINC,valide
 51104,MIMIC_LAB,"Urea Nitrogen, Urine",3011965,LOINC,valide
 50822,MIMIC_LAB,"Potassium, Whole Blood",3005456,LOINC,valide
+51082,MIMIC_LAB,"Creatinine, Urine",3017250,LOINC,valide
+50912,MIMIC_LAB,Creatinine,3016723,LOINC,valide
+50971,MIMIC_LAB,Potassium,3023103,LOINC,valide
+51097,MIMIC_LAB,"Potassium, Urine",3016038,LOINC,valide
+51006,MIMIC_LAB,Urea Nitrogen,3013682,LOINC,valide
 urinary creatinine,EICU_LAB,urinary creatinine,3017250,LOINC,valide
 creatinine,EICU_LAB,creatinine,3016723,LOINC,a_verifier
 potassium,EICU_LAB,potassium,3023103,LOINC,a_verifier
@@ -42,3 +42,11 @@ LASIX,EICU_DRUG,LASIX,956874,RxNorm,valide
 Furosemide,EICU_DRUG,Furosemide,956874,RxNorm,valide
 FUROSEMIDE INJ,EICU_DRUG,FUROSEMIDE INJ,956874,RxNorm,valide
 FUROSEMIDE 40 MG PO TABS,EICU_DRUG,FUROSEMIDE 40 MG PO TABS,956874,RxNorm,valide
+225441,MIMIC_PROC,Hemodialysis,4120120,SNOMED,valide
+225802,MIMIC_PROC,Dialysis - CRRT,37018292,SNOMED,valide
+renal|dialysis|C V V H D,EICU_PROC,renal|dialysis|C V V H D,4051329,SNOMED,valide
+renal|dialysis|C V V H,EICU_PROC,renal|dialysis|C V V H,4051330,SNOMED,valide
+renal|dialysis|hemodialysis|for acute renal failure,EICU_PROC,renal|dialysis|hemodialysis|for acute renal failure,4120120,SNOMED,valide
+renal|dialysis|hemodialysis|for chronic renal failure,EICU_PROC,renal|dialysis|hemodialysis|for chronic renal failure,4120120,SNOMED,valide
+renal|dialysis|hemodialysis,EICU_PROC,renal|dialysis|hemodialysis,4120120,SNOMED,valide
+renal|dialysis|hemodialysis|emergent,EICU_PROC,renal|dialysis|hemodialysis|emergent,46270933,SNOMED,valide

@@ -2,6 +2,7 @@
 # ============================================================
 # GENERATION AUTOMATIQUE DES CORRESPONDANCES TERMINOLOGIQUES
 # => Transformation des fichiers Usagi vers le format commun
+# => Alignements biologiques, medicamenteux et actes de dialyse
 # => APPROVED devient valide
 # => Les autres statuts deviennent a_verifier
 # => Relancer ce script apres chaque modification dans Usagi
@@ -18,6 +19,8 @@ FICHIERS_USAGI = [
     ("alignement/usagi_mimic_medicaments_mapping.csv", "MIMIC_DRUG"),  # => medicaments MIMIC
     ("alignement/usagi_eicu_medicaments_hicl_mapping.csv", "EICU_HICL"),  # => medicaments eICU avec HICL
     ("alignement/usagi_eicu_medicaments_sans_hicl_mapping.csv", "EICU_DRUG"),  # => medicaments eICU sans HICL
+    ("alignement/usagi_mimic_dialyse_mapping.csv", "MIMIC_PROC"),  # => actes de dialyse MIMIC
+    ("alignement/usagi_eicu_dialyse_mapping.csv", "EICU_PROC"),  # => actes de dialyse eICU
 ]
 
 SORTIE = "alignement/correspondances_codes.csv"  # => fichier utilise par construire_entrepot.py
@@ -51,7 +54,7 @@ con.execute(f"""
 
 morceaux = []  # => stockage des requetes de transformation
 
-for fichier, vocabulaire in FICHIERS_USAGI:  # => parcours des cinq fichiers Usagi
+for fichier, vocabulaire in FICHIERS_USAGI:  # => parcours des sept fichiers Usagi
 
     if not Path(fichier).is_file():  # => verification de la presence du fichier
         raise FileNotFoundError(fichier)  # => arret si le fichier est absent
@@ -83,7 +86,7 @@ for fichier, vocabulaire in FICHIERS_USAGI:  # => parcours des cinq fichiers Usa
             AND usagi.conceptId <> ''
     """)
 
-requete = " UNION ALL ".join(morceaux)  # => regroupement des cinq sources
+requete = " UNION ALL ".join(morceaux)  # => regroupement des sept fichiers
 
 # => creation de la table contenant toutes les correspondances
 con.execute(f"""
@@ -109,10 +112,6 @@ if doublons:  # => verification du resultat
     raise ValueError(f"Correspondances multiples : {doublons}")  # => arret en cas de doublons
 
 # => verification de la presence et de la validite des concepts cibles
-
-# => verification des informations des concepts dans ATHENA
-
-# => verification de la presence et de la validite des concepts cibles
 concepts_invalides = con.execute("""
     SELECT c.source_code,
            c.target_concept_id
@@ -125,7 +124,7 @@ concepts_invalides = con.execute("""
 """).fetchall()
 
 if concepts_invalides:  # => verification du resultat
-    raise ValueError(f"Concepts invalides : {concepts_invalides}")
+    raise ValueError(f"Concepts invalides : {concepts_invalides}")  # => arret si un concept est invalide
 
 # ============================================================
 # 4. GENERATION AUTOMATIQUE DU FICHIER CSV
