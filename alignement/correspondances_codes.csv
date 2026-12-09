@@ -7,3 +7,8 @@ source_code,source_vocabulary_id,source_code_description,target_concept_id,targe
 51097,MIMIC_LAB,"Potassium, Urine",3016038,LOINC,valide
 51104,MIMIC_LAB,"Urea Nitrogen, Urine",3011965,LOINC,valide
 52024,MIMIC_LAB,"Creatinine, Whole Blood",3051825,LOINC,valide
+BUN,EICU_LAB,BUN,3013682,LOINC,a_verifier
+creatinine,EICU_LAB,creatinine,3016723,LOINC,a_verifier
+potassium,EICU_LAB,potassium,3023103,LOINC,a_verifier
+24 h urine urea nitrogen,EICU_LAB,24 h urine urea nitrogen,3017457,LOINC,a_verifier
+urinary creatinine,EICU_LAB,urinary creatinine,3017250,LOINC,valide

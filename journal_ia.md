@@ -15,4 +15,5 @@
 | 08/12 | Sarah | ChatGPT | aide à l'installation de VS Code et à l'ouverture du dépôt local | environnement de développement | vérification de l'arborescence et de la détection des modifications par GitHub Desktop |
 | 08/12 | Sarah | ChatGPT | vérifier la compatibilité des colonnes CSV avec le script commun et comprendre le chargement des statuts | construire_entrepot.py, section 6 bis | lecture du script et identification de l'absence de filtrage des statuts, problème signalé à Yasmine |
 | 08/12 et 09/12 | Sarah | ChatGPT | aide à l'utilisation de GitHub desktop et aide à la configuration de VS Code | organisation du travail collaboratif | vérification du dépôt local, sauvegarde des fichiers, commit et push sur GitHub |
+| 09/12 | Sarah | ChatGPT | extraire et renommer les captures d'écran depuis un document LibreOffice | organisation des illustrations dans le dossier captures | vérification visuelle des images extraites, des noms des fichiers et de leur emplacement dans le dépôt local |
 
