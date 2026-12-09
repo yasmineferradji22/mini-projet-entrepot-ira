@@ -17,4 +17,6 @@
 | 08/12 et 09/12 | Sarah | ChatGPT | aide à l'utilisation de GitHub desktop et aide à la configuration de VS Code | organisation du travail collaboratif | vérification du dépôt local, sauvegarde des fichiers, commit et push sur GitHub |
 | 09/12 | Sarah | ChatGPT | extraire et renommer les captures d'écran depuis un document LibreOffice | organisation des illustrations dans le dossier captures | vérification visuelle des images extraites, des noms des fichiers et de leur emplacement dans le dépôt local |
 | 09/12 | Yasmine | Claude | corriger le chargement de l'alignement pour ne charger que les correspondances valide, après la remarque de Sarah, compréhension message erreur | construire_entrepot.py, journal_ia.md | statut confirmé avec Sarah (valide / a_verifier), script réecrit, conflit résolu en gardant nos deux versions du journal |
+| 09/12 | Sarah | ChatGPT | Adapter le script de conversion des fichiers Usagi | Generation de usagi_vers_csv.py et ajout de controles de qualite | Execution du script et verification des 43 correspondances et de leurs statuts |
+| 09/12 | Sarah | ChatGPT | Identifier la cause de l'echec de la jointure avec ATHENA | Diagnostic du dictionnaire incomplet | Verification des 13 concepts cibles et execution reussie apres remplacement des fichiers ATHENA |
 
