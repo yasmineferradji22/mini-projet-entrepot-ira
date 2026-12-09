@@ -11,7 +11,7 @@
 -- =============================================================================
 
 -- =============================================================================
--- 0. VUE D'ENSEMBLE => combien de lignes dans chaque table OMOP qu'on a remplie ?
+-- VUE D'ENSEMBLE => combien de lignes dans chaque table OMOP qu'on a remplie ?
 -- =============================================================================
 
 SELECT COUNT(*) AS nombre_patients  --=>COUNT(*) compte toutes les lignes 
