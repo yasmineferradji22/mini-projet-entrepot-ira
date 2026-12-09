@@ -24,4 +24,4 @@
 | 09/12 | Sarah | ChatGPT | Generer un notebook d'exploration de la dialyse | Exploration des actes MIMIC et eIUC et recherche des concepts standards | Execution du notebook et verification des frequences et des concepts ATHENA |
 | 09/12 | Sarah | ChatGPT | Corriger une erreur de compatibilite entre pandas et DuckDB | Conversion des types de colonnes | Execution reussie des sections 4 et 5 du notebook |
 | 09/12 | Sarah | ChatGPT | Adapter le script automatique aux actes de dialyse | Ajout des deux fichiers Usagi dans usagi_vers_csv.py | Execution reussie et verification des 51 correspondances dont 41 validees |
-
+| 09/12 | Yasmine | Claude |  comprendre pourquoi DuckDB UI et DBeaver ne s'ouvraient pas sur mon Mac | explorer_entrepot.ipynb (étape 5) | DuckDB UI et DBeaver testés mais non disponibles pour DuckDB 2.0.1 sur Mac Intel, notebook Jupyter choisi à la place, => mêmes résultats que ira_codes_sources.sql et ira_concept_standard.sql  |
