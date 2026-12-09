@@ -1,14 +1,44 @@
 source_code,source_vocabulary_id,source_code_description,target_concept_id,target_vocabulary_id,statut
+51082,MIMIC_LAB,"Creatinine, Urine",3017250,LOINC,valide
 50912,MIMIC_LAB,Creatinine,3016723,LOINC,a_verifier
 50971,MIMIC_LAB,Potassium,3023103,LOINC,a_verifier
-51006,MIMIC_LAB,Urea Nitrogen,3013682,LOINC,a_verifier
-50822,MIMIC_LAB,"Potassium, Whole Blood",3005456,LOINC,valide
-51082,MIMIC_LAB,"Creatinine, Urine",3017250,LOINC,valide
 51097,MIMIC_LAB,"Potassium, Urine",3016038,LOINC,valide
-51104,MIMIC_LAB,"Urea Nitrogen, Urine",3011965,LOINC,valide
+51006,MIMIC_LAB,Urea Nitrogen,3013682,LOINC,a_verifier
 52024,MIMIC_LAB,"Creatinine, Whole Blood",3051825,LOINC,valide
-BUN,EICU_LAB,BUN,3013682,LOINC,a_verifier
+51104,MIMIC_LAB,"Urea Nitrogen, Urine",3011965,LOINC,valide
+50822,MIMIC_LAB,"Potassium, Whole Blood",3005456,LOINC,valide
+urinary creatinine,EICU_LAB,urinary creatinine,3017250,LOINC,valide
 creatinine,EICU_LAB,creatinine,3016723,LOINC,a_verifier
 potassium,EICU_LAB,potassium,3023103,LOINC,a_verifier
+BUN,EICU_LAB,BUN,3013682,LOINC,a_verifier
 24 h urine urea nitrogen,EICU_LAB,24 h urine urea nitrogen,3017457,LOINC,a_verifier
-urinary creatinine,EICU_LAB,urinary creatinine,3017250,LOINC,valide
+Tobramycin Sulfate,MIMIC_DRUG,Tobramycin Sulfate,902722,RxNorm,valide
+vancomycin,MIMIC_DRUG,vancomycin,1707687,RxNorm,valide
+Vancomycin Enema,MIMIC_DRUG,Vancomycin Enema,1707687,RxNorm,valide
+Vancomycin,MIMIC_DRUG,Vancomycin,1707687,RxNorm,valide
+Vancomycin Oral Liquid,MIMIC_DRUG,Vancomycin Oral Liquid,1707687,RxNorm,valide
+Gentamicin 0.3% Ophth. Soln,MIMIC_DRUG,Gentamicin 0.3% Ophth. Soln,45892419,RxNorm,valide
+Gentamicin,MIMIC_DRUG,Gentamicin,45892419,RxNorm,valide
+Furosemide,MIMIC_DRUG,Furosemide,956874,RxNorm,valide
+Furosemide-Heart Failure,MIMIC_DRUG,Furosemide-Heart Failure,956874,RxNorm,a_verifier
+10093,EICU_HICL,Vancomycin,1707687,RxNorm,a_verifier
+37442,EICU_HICL,Vancomycin,1707687,RxNorm,a_verifier
+4042,EICU_HICL,Vancomycin,1707687,RxNorm,a_verifier
+8466,EICU_HICL,Vancomycin,1707687,RxNorm,a_verifier
+3660,EICU_HICL,Furosemide,956874,RxNorm,a_verifier
+VANCOmycin 1.25 GM in NS 500ML IVPB,EICU_DRUG,VANCOmycin 1.25 GM in NS 500ML IVPB,1707687,RxNorm,valide
+VANCOmycin 1 GM in NS 250 mL IVPB,EICU_DRUG,VANCOmycin 1 GM in NS 250 mL IVPB,1707687,RxNorm,valide
+vancomycin,EICU_DRUG,vancomycin,1707687,RxNorm,valide
+VANCOmycin 750 MG in NS 250 mL IVPB,EICU_DRUG,VANCOmycin 750 MG in NS 250 mL IVPB,1707687,RxNorm,valide
+VANCOMYCIN 1.25 GM IN NS 250 ML IVPB (REPACKAGE),EICU_DRUG,VANCOMYCIN 1.25 GM IN NS 250 ML IVPB (REPACKAGE),1707687,RxNorm,valide
+VANCOMYCIN 1 G/200 ML D5W,EICU_DRUG,VANCOMYCIN 1 G/200 ML D5W,1707687,RxNorm,valide
+VANCOMYCIN HCL 1000 MG IV SOLR,EICU_DRUG,VANCOMYCIN HCL 1000 MG IV SOLR,1707687,RxNorm,valide
+VANCOMYCIN HCL,EICU_DRUG,VANCOMYCIN HCL,1707687,RxNorm,valide
+4 ML  -  FUROSEMIDE 10 MG/ML IJ SOLN,EICU_DRUG,4 ML  -  FUROSEMIDE 10 MG/ML IJ SOLN,956874,RxNorm,valide
+2 ML  -  FUROSEMIDE 10 MG/ML IJ SOLN,EICU_DRUG,2 ML  -  FUROSEMIDE 10 MG/ML IJ SOLN,956874,RxNorm,valide
+FUROSEMIDE,EICU_DRUG,FUROSEMIDE,956874,RxNorm,valide
+4 ML VIAL : FUROSEMIDE 10 MG/ML IJ SOLN,EICU_DRUG,4 ML VIAL : FUROSEMIDE 10 MG/ML IJ SOLN,956874,RxNorm,valide
+LASIX,EICU_DRUG,LASIX,956874,RxNorm,valide
+Furosemide,EICU_DRUG,Furosemide,956874,RxNorm,valide
+FUROSEMIDE INJ,EICU_DRUG,FUROSEMIDE INJ,956874,RxNorm,valide
+FUROSEMIDE 40 MG PO TABS,EICU_DRUG,FUROSEMIDE 40 MG PO TABS,956874,RxNorm,valide
