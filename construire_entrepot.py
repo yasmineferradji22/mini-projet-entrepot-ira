@@ -85,7 +85,8 @@ FICHIER_ALIGNEMENT = "alignement/correspondances_codes.csv" # =>le fichier rempl
 if os.path.exists(FICHIER_ALIGNEMENT) and os.path.getsize(FICHIER_ALIGNEMENT) > 0:  # =>seulement s'il existe et qu'il n'est pas vide
     con.execute(f"""INSERT INTO omop.source_to_concept_map (source_code, source_concept_id, source_vocabulary_id, source_code_description, target_concept_id, target_vocabulary_id, valid_start_date, valid_end_date)
                     SELECT source_code, 0, source_vocabulary_id, source_code_description, CAST(target_concept_id AS INTEGER), target_vocabulary_id, DATE '1970-01-01', DATE '2099-12-31'
-                    FROM read_csv('{FICHIER_ALIGNEMENT}', header=true, all_varchar=true)""")  # =>all_varchar garde les codes en texte (sinon 0389 deviendrait 389). Les dates sont obligatoires dans OMOP, on met des dates larges
+                    FROM read_csv('{FICHIER_ALIGNEMENT}', header=true, all_varchar=true)
+                    WHERE statut = 'valide'""")  # =>all_varchar garde les codes en texte (sinon 0389 deviendrait 389). Les dates sont obligatoires dans OMOP. On ne charge que les correspondances validées à la main, celles marquées a_verifier restent dans le fichier mais n'entrent pas dans l'entrepôt
     n = con.execute("SELECT count(*) FROM omop.source_to_concept_map").fetchone()[0]  # =>compte les correspondances chargées
     print(f"  {n} correspondances chargées")  # =>affiche le résultat
 else:  # =>si Sarah n'a pas encore rempli le fichier

@@ -6,7 +6,7 @@
 | 08/12 | Yasmine | Claude | debug et corriger quand c'est la mauvaise table | etl/01_patients.sql | code écrit par nous avec les notions du cours de l'an dernier, je mets des commentaires à chaque ligne pour éviter de me perdre, puis testé  |
 | 08/12 | Yasmine | chatgpt | aider à gérer l'absence de vraies dates dans eICU | etl/02_sejours.sql | code réalisé par nous et commenté ligne par ligne, testé  |
 | 08/12 | Yasmine | Claude | analyser le format des codes eICU ,méthode pour l'alignement des diagnostics CIM vers SNOMED (Maps to d'ATHENA), debug/correction des erreurs | etl/04_diagnostics.sql |  écriture du code en se basant sur le tp de l'an dernier et de cette année avec aussi l'aide de l'ia pour cette partie, commentés et testé 
-
+| 08/12 | Yasmine | Claude | comprendre pourquoi 8 % des diagnostics MIMIC n'étaient pas alignés | vocabulaires ATHENA | piste de l'IA =>vocabulaire OMOP Extension manquant vérifiée par nous en ajoutant le vocabulaire, taux passé de 92 % à 98,9 % |
 | 08/12 | Sarah | ChatGPT | aide à l'installation et à la configuration de Java, Usagi, WhiteRabbit et Rabbit-in-a-Hat | préparation de l'environnement de travail | installation et lancement des outils sur mon ordinateur |
 | 08/12 | Sarah | ChatGPT | résoudre les erreurs d'installation des bibliothèques Python sous Ubuntu et configurer un environnement virtuel | configuration de Python et Jupyter Notebook | vérification des versions et des imports des bibliothèques |
 | 08/12 |  Sarah | ChatGPT | comprendre et résoudre l'erreur Illegal Instruction lors de l'import de DuckDB | installation d'une version compatible de DuckDB | import de DuckDB et exécution d'une requête SQL de test dans Jupyter |
@@ -16,4 +16,5 @@
 | 08/12 | Sarah | ChatGPT | vérifier la compatibilité des colonnes CSV avec le script commun et comprendre le chargement des statuts | construire_entrepot.py, section 6 bis | lecture du script et identification de l'absence de filtrage des statuts, problème signalé à Yasmine |
 | 08/12 et 09/12 | Sarah | ChatGPT | aide à l'utilisation de GitHub desktop et aide à la configuration de VS Code | organisation du travail collaboratif | vérification du dépôt local, sauvegarde des fichiers, commit et push sur GitHub |
 | 09/12 | Sarah | ChatGPT | extraire et renommer les captures d'écran depuis un document LibreOffice | organisation des illustrations dans le dossier captures | vérification visuelle des images extraites, des noms des fichiers et de leur emplacement dans le dépôt local |
+| 09/12 | Yasmine | Claude | corriger le chargement de l'alignement pour ne charger que les correspondances valide, après la remarque de Sarah, compréhension message erreur | construire_entrepot.py, journal_ia.md | statut confirmé avec Sarah (valide / a_verifier), script réecrit, conflit résolu en gardant nos deux versions du journal |
 
