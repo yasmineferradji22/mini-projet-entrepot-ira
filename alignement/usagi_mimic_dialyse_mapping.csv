@@ -1,0 +1,3 @@
+sourceCode,sourceName,sourceFrequency,sourceAutoAssignedConceptIds,matchScore,mappingStatus,equivalence,statusSetBy,statusSetOn,conceptId,conceptName,domainId,mappingType,comment,createdBy,createdOn,assignedReviewer
+225802,Dialysis - CRRT,13,,0.46,APPROVED,EQUAL,Sarah,1796834929894,37018292,Continuous renal replacement therapy,Procedure,MAPS_TO,"Alignement vers le concept standard Continuous renal replacement therapy. Les statuts FinishedRunning, Paused et Stopped seront pris en compte lors de l'ETL.",<auto>,1796834737144,
+225441,Hemodialysis,7,,1.00,APPROVED,EQUAL,Sarah,1796834971472,4120120,Hemodialysis,Procedure,MAPS_TO,Correspondance directe avec le concept standard Hemodialysis. Les sept ocurrences observees portent le statut FinishedRunning.,<auto>,1796834737151,
