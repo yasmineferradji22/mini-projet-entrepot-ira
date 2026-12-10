@@ -1,6 +1,6 @@
 -- ============================================================================
 -- requetes/ira_creatinine.sql ==> identification biologique de l'IRA dans OMOP
--- => definition KDIGO simplifiee  : augmentation de creatinine d'au moins 50%
+-- => definition KDIGO simplifiee : hausse de creatinine d'au moins 0,3 mg/dL en 48 h ou d'au moins 50 % en 7 jours (sans le critere de diurese)
 -- => on compare deux mesures du meme sejour sur une periode maximale de 7 jours
 -- => une seule requete pour MIMIC et eICU
 -- ============================================================================
@@ -20,7 +20,10 @@ AND visit_occurrence_id IS NOT NULL -- => on garde les mesures rattachees a un s
 
 patients_ira AS ( -- => on recherche les augmentations de creatinine
 SELECT c1.person_id, -- => identifiant du patient
-MAX(CASE WHEN c2.value_as_number >= 1.5 * c1.value_as_number THEN 1 ELSE 0 END) AS ira_biologique -- => 1 si au moins une augmentation atteint 50%, sinon 0.
+MAX(CASE WHEN c2.value_as_number >= 1.5 * c1.value_as_number -- => critere 1 : creatinine multipliee par au moins 1,5 en 7 jours
+OR (c2.value_as_number - c1.value_as_number >= 0.3 -- => critere 2 : hausse d'au moins 0,3 mg/dL...
+AND c2.measurement_datetime <= c1.measurement_datetime + INTERVAL '48 hours') -- => ... en 48 heures au plus
+THEN 1 ELSE 0 END) AS ira_biologique -- => 1 si au moins un des deux criteres est rempli, sinon 0
 FROM creatinines c1 -- => premiere mesure de creatinine
 JOIN creatinines c2 -- => deuxieme mesure de creatinine
 ON c1.person_id = c2.person_id -- => Les deux mesures appartiennent au meme patient
@@ -38,4 +41,3 @@ ROUND(100.0 * SUM(ira_biologique) / COUNT(*), 2) AS pourcentage_ira -- => pource
 FROM patients_ira -- => on utilise les resultats individuels
 GROUP BY source -- => on regroupe les resultats par source
 ORDER BY source; -- => on affiche les resultats par source
-
