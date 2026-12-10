@@ -118,3 +118,18 @@ FROM omop.condition_occurrence  --=>la table des diagnostics
 JOIN omop.observation_period ON observation_period.person_id = condition_occurrence.person_id  --=>on relie chaque diagnostic à la période de suivi de son patient
 WHERE condition_occurrence.condition_start_date < observation_period.observation_period_start_date  --=>daté avant le début du suivi
 OR condition_occurrence.condition_start_date > observation_period.observation_period_end_date;  --=>ou après la fin du suivi. Attendu => quelques-uns dans eICU qui date certains diagnostics avant l'entrée en réa
+
+-- =============================================================================
+-- Contrôles sur la table measurement (analyses de biologie, fichier 05)
+-- =============================================================================
+
+SELECT COUNT(*) AS analyses_sans_patient --=> conformité, une analyse doit appartenir à un patient de l'entrepôt
+FROM omop.measurement
+WHERE person_id NOT IN (SELECT person_id FROM omop.person);
+SELECT COUNT(*) AS analyses_sans_valeur --=> complétude, analyses chargées sans résultat en nombre
+FROM omop.measurement
+WHERE value_as_number IS NULL;
+SELECT COUNT(*) AS creatinines_impossibles --=> plausibilité, créatinine du sang à 0 ou au-dessus de 30 mg/dL
+FROM omop.measurement
+WHERE measurement_concept_id = 3016723
+AND (value_as_number <= 0 OR value_as_number > 30);
