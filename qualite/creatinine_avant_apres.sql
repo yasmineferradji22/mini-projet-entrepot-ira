@@ -80,7 +80,10 @@ patients_ira AS ( -- => on recherche les augmentations de creatinine
 SELECT c1.modele, -- => modele brut ou OMOP
 c1.source, -- => source MIMIC ou eICU
 c1.patient, -- => identifiant original du patient
-MAX(CASE WHEN c2.creatinine >= 1.5 * c1.creatinine THEN 1 ELSE 0 END) AS ira_biologique -- => 1 si le critere est atteint
+MAX(CASE WHEN c2.creatinine >= 1.5 * c1.creatinine -- => critere 1 : hausse d'au moins 50 % en 7 jours
+OR (c2.creatinine - c1.creatinine >= 0.3 --=> critere 2 : hausse d'au moins 0,3 mg/dL
+AND c2.date_mesure <= c1.date_mesure + INTERVAL '48 hours') -- => hausse en 48 heures maximum
+THEN 1 ELSE 0 END) AS ira_biologique -- => 1 si au moins un des deux criteres est atteint
 FROM creatinines c1 -- => premiere mesure
 JOIN creatinines c2 -- => deuxieme mesure
 ON c1.modele = c2.modele -- => meme modele

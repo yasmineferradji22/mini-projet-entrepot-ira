@@ -27,10 +27,12 @@ AND value_as_number > 0 -- => on garde les valeurs strictement positives
 AND measurement_datetime IS NOT NULL -- => on garde les mesures datees
 AND visit_occurrence_id IS NOT NULL -- => on garde les mesures rattachees a un sejour
 ), -- => fin de la selection des creatinines
-
 ira_biologique AS ( -- => on applique la meme definition KDIGO que dans ira_creatinine.sql
 SELECT c1.person_id, -- => identifiant du patient
-MAX(CASE WHEN c2.value_as_number >= 1.5 * c1.value_as_number THEN 1 ELSE 0 END) AS ira -- => 1 si le critere biologique est atteint
+MAX(CASE WHEN c2.value_as_number >= 1.5 * c1.value_as_number -- => critere 1 : hausse d'au moins 50 % en 7 jours
+OR (c2.value_as_number - c1.value_as_number >= 0.3 --=> critere 2 : hausse d'au moins 0,3 mg/dL
+AND c2.measurement_datetime <= c1.measurement_datetime + INTERVAL '48 hours') -- => hausse en 48 heures maximum
+THEN 1 ELSE 0 END) AS ira -- => 1 si au moins un des deux criteres est atteint
 FROM creatinines c1 -- => premiere mesure
 JOIN creatinines c2 -- => deuxieme mesure
 ON c1.person_id = c2.person_id -- => meme patient
