@@ -4,7 +4,7 @@ Yasmine Ferradji et Sarah Belouzzane, M2 Informatique Biomédicale
 
 ## Le projet
 
-OOn a créé un entrepôt de données au format OMOP (version 5.4) avec DuckDB. Il regroupe deux bases publiques de patients hospitalisés, MIMIC-IV demo et eICU demo. On s'en sert ensuite pour étudier l'insuffisance rénale aiguë et comparer plusieurs façons de la repérer (codes CIM, concept standard SNOMED, créatinine avec les critères KDIGO).
+On a créé un entrepôt de données au format OMOP (version 5.4) avec DuckDB. Il regroupe deux bases publiques de patients hospitalisés, MIMIC-IV demo et eICU demo. On s'en sert ensuite pour étudier l'insuffisance rénale aiguë et comparer plusieurs façons de la repérer (codes CIM, concept standard SNOMED, créatinine avec les critères KDIGO).
 
 ## Ce qu'il y a dans le dépôt
 
